@@ -28,7 +28,7 @@ The best way to start is with the **Koshi** package manager, the official tool f
 You should see the following output:
 ````
 
-Hello, Kopi\!
+Hello, Kopi!
 
 ````
 
@@ -71,7 +71,7 @@ put(message)
 
 ### Data Types
 
-Kopi supports four primary data types:
+Kopi supports five primary data types:
 
 1.  **Numbers:** All numbers in Kopi are 64-bit floating-point numbers.
 
@@ -90,60 +90,44 @@ Kopi supports four primary data types:
 
     ```kopi
     let is_kopi_fun = true
-    let is_it_hard = false
     ```
 
-4.  **Nil:** Represents the absence of a value. A function that doesn't explicitly `return` anything will produce a `nil` value.
+4.  **Arrays:** An ordered collection of other values. You can create an array with square brackets `[]` and access elements by their index, starting from `0`.
+
+    ```kopi
+    let my_list = [10, "hello", true]
+    put(my_list[0]) -- prints 10
+    put(my_list[1]) -- prints "hello"
+    ```
+
+5.  **Nil:** Represents the absence of a value. A function that doesn't explicitly `return` anything will produce a `nil` value.
 
 ## Chapter 3: Operators
 
-Kopi supports a rich set of operators for performing math and logic.
-
 ### Arithmetic Operators
 
-Used for mathematical calculations with numbers.
+The `+` operator can be used for both adding numbers and concatenating strings.
 
 ```kopi
-let sum = 10 + 5         -- 15
-let difference = 20 - 8    -- 12
-let product = 7 * 6        -- 42
-let quotient = 100 / 4     -- 25
-
--- Precedence is handled automatically (multiplication before addition)
-let result = 5 + 10 * 2  -- result is 25, not 30
+-- For numbers
+let result = (5 + 10) * 2  -- result is 30
 put(result)
+
+-- For strings
+let message = "Hello, " + "world!"
+put(message)
 ```
 
-### Comparison Operators
+### Comparison and Logical Operators
 
-Used to compare two values, resulting in a boolean (`true` or `false`).
-
-```kopi
-10 > 5     -- true
-10 < 5     -- false
-10 >= 10   -- true
-10 <= 5    -- false
-10 == 10   -- true
-10 != 5    -- true
-"hello" == "hello" -- true
-```
-
-### Logical Operators
-
-Used to combine boolean values, typically in `if` or `while` statements.
-
-  * **`and`**: True only if both sides are true.
-  * **`or`**: True if at least one side is true.
-  * **`not`**: Inverts a boolean value.
-
-<!-- end list -->
+Kopi supports a full range of operators to create complex logical conditions.
 
 ```kopi
-let score = 85
+let score = 95
 let is_admin = false
 
-if score > 80 and not is_admin {
-  put("Regular user with a high score.")
+if (score >= 90 and not is_admin) or score > 99 {
+    put("You have access!")
 }
 ```
 
@@ -173,31 +157,11 @@ while counter < 3 {
   put(counter)
   counter = counter + 1
 }
--- Output:
--- 0
--- 1
--- 2
 ```
 
 ## Chapter 5: Functions
 
-Functions are the primary way to organize and reuse code in Kopi.
-
-### Defining and Calling Functions
-
-Use the `fun` keyword to define a function. Call it using its name followed by parentheses.
-
-```kopi
-fun say_hello() {
-  put("Hello from a function!")
-}
-
-say_hello() -- prints "Hello from a function!"
-```
-
-### Parameters and Return Values
-
-Functions can accept arguments (parameters) and return a value using the `return` keyword.
+Functions are the primary way to organize and reuse code in Kopi. They can accept parameters and return values.
 
 ```kopi
 fun add(a, b) {
@@ -208,14 +172,66 @@ let sum = add(10, 25) -- sum is now 35
 put(sum)
 ```
 
-A function will implicitly return `nil` if it finishes without hitting a `return` statement.
+## Chapter 6: The Standard Library
 
-## Chapter 6: What's Next?
+Kopi includes a standard library with useful functions, organized into modules. You must `import` a module to use its functions.
+
+### Built-in Functions
+
+Some functions are so common that they are always available without needing to be imported.
+
+  * `put(value)`: Prints the string representation of any value to the console.
+  * `len(value)`: Returns the length of a string or an array.
+
+```kopi
+put(len("hello"))      -- prints 5
+put(len([1, 2, 3])) -- prints 3
+```
+
+### `io` Module
+
+Provides functions for input and output.
+
+  * `io.write(path, content)`: Writes the given string content to a file at the specified path.
+
+```kopi
+import io
+io.write("myfile.txt", "Hello from Kopi!")
+```
+
+### `os` Module
+
+Provides functions for interacting with the operating system.
+
+  * `os.sleep(seconds)`: Pauses the execution of the script for the given number of seconds.
+
+```kopi
+import os
+put("Waiting...")
+os.sleep(2)
+put("Done!")
+```
+
+### `color` Module
+
+Provides functions for colorizing text in the terminal.
+
+  * `color.apply(text, hex_string)`: Applies an RGB color to a string.
+
+
+```kopi
+import color
+
+let red_text = color.apply("This is red!", "FF0000")
+put(red_text)
+```
+
+## Chapter 7: What's Next?
 
 The Kopi language is still growing! Here are some features planned for the future:
 
-  * **Parentheses in Expressions:** For manual control over the order of operations, like `(5 + 10) * 2`.
-  * **String Concatenation:** To join strings together with the `+` operator.
-  * **Arrays:** To store lists of data.
+  * **`for` Loops:** For easier iteration over arrays.
+  * **Maps:** A data structure for key-value pairs.
+  * An expanded standard library with more modules and functions.
 
 Thank you for learning Kopi!
